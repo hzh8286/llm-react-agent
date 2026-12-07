@@ -1,0 +1,9 @@
+# backend
+agent-backend/.env
+agent-backend/venv/
+agent-backend/__pycache__/
+
+# frontend
+chat-front/node_modules/
+chat-front/.vite/
+chat-front/dist/
