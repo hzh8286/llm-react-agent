@@ -7,3 +7,4 @@ agent-backend/__pycache__/
 chat-front/node_modules/
 chat-front/.vite/
 chat-front/dist/
+.idea/
