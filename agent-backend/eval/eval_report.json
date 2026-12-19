@@ -1,0 +1,137 @@
+{
+  "summary": {
+    "embedding_provider": "neural(BAAI/bge-m3)",
+    "embedding_model": "BAAI/bge-m3",
+    "retrieval_mode": "hybrid+rerank",
+    "fused_min_score": 0.2,
+    "rerank_model": "BAAI/bge-reranker-v2-m3",
+    "rerank_min_score": 0.1,
+    "answerable_cases": 10,
+    "hit_at_k": 1.0,
+    "mrr": 1.0,
+    "keyword_coverage": 1.0,
+    "abstain_cases": 2,
+    "abstain_accuracy": 1.0,
+    "note": "指标由当前检索配置在示例语料上实跑得到；更换分块/阈值/模型后应重跑回归。"
+  },
+  "cases": [
+    {
+      "id": 1,
+      "question": "年假有几天？我工作满10年了",
+      "hit": true,
+      "rank": 1,
+      "keyword_coverage": 1.0,
+      "retrieved": [
+        "员工考勤与请假管理制度.md"
+      ]
+    },
+    {
+      "id": 2,
+      "question": "病假需要提供什么证明？工资怎么发？",
+      "hit": true,
+      "rank": 1,
+      "keyword_coverage": 1.0,
+      "retrieved": [
+        "员工考勤与请假管理制度.md",
+        "员工考勤与请假管理制度.md"
+      ]
+    },
+    {
+      "id": 3,
+      "question": "婚假可以休几天？",
+      "hit": true,
+      "rank": 1,
+      "keyword_coverage": 1.0,
+      "retrieved": [
+        "员工考勤与请假管理制度.md"
+      ]
+    },
+    {
+      "id": 4,
+      "question": "密码多久更换一次？有什么要求？",
+      "hit": true,
+      "rank": 1,
+      "keyword_coverage": 1.0,
+      "retrieved": [
+        "信息安全与保密制度.md"
+      ]
+    },
+    {
+      "id": 5,
+      "question": "离职后保密义务还有效吗？期限多久？",
+      "hit": true,
+      "rank": 1,
+      "keyword_coverage": 1.0,
+      "retrieved": [
+        "信息安全与保密制度.md"
+      ]
+    },
+    {
+      "id": 6,
+      "question": "正式员工辞职需要提前多少天通知？",
+      "hit": true,
+      "rank": 1,
+      "keyword_coverage": 1.0,
+      "retrieved": [
+        "入职与离职流程规范.md",
+        "入职与离职流程规范.md"
+      ]
+    },
+    {
+      "id": 7,
+      "question": "3年劳动合同的试用期最长多久？",
+      "hit": true,
+      "rank": 1,
+      "keyword_coverage": 1.0,
+      "retrieved": [
+        "入职与离职流程规范.md",
+        "入职与离职流程规范.md"
+      ]
+    },
+    {
+      "id": 8,
+      "question": "去上海出差住宿标准是多少？",
+      "hit": true,
+      "rank": 1,
+      "keyword_coverage": 1.0,
+      "retrieved": [
+        "差旅费用报销管理办法.md",
+        "差旅费用报销管理办法.md"
+      ]
+    },
+    {
+      "id": 9,
+      "question": "出差餐补每天多少钱？",
+      "hit": true,
+      "rank": 1,
+      "keyword_coverage": 1.0,
+      "retrieved": [
+        "差旅费用报销管理办法.md",
+        "差旅费用报销管理办法.md"
+      ]
+    },
+    {
+      "id": 10,
+      "question": "报销单要在出差结束后多久提交？",
+      "hit": true,
+      "rank": 1,
+      "keyword_coverage": 1.0,
+      "retrieved": [
+        "差旅费用报销管理办法.md",
+        "差旅费用报销管理办法.md"
+      ]
+    },
+    {
+      "id": 11,
+      "question": "公司的股票期权行权规则和授予数量是多少？",
+      "abstain_correct": true,
+      "retrieved": []
+    },
+    {
+      "id": 12,
+      "question": "明年年终奖具体发几个月工资？",
+      "abstain_correct": true,
+      "retrieved": []
+    }
+  ]
+}

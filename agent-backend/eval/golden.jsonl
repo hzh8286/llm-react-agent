@@ -1,0 +1,12 @@
+{"id": 1, "kb": "general", "question": "年假有几天？我工作满10年了", "expected_filename": "考勤", "keywords": ["10天", "年休假"], "should_answer": true}
+{"id": 2, "kb": "general", "question": "病假需要提供什么证明？工资怎么发？", "expected_filename": "考勤", "keywords": ["诊断证明", "80%"], "should_answer": true}
+{"id": 3, "kb": "general", "question": "婚假可以休几天？", "expected_filename": "考勤", "keywords": ["3天"], "should_answer": true}
+{"id": 4, "kb": "general", "question": "密码多久更换一次？有什么要求？", "expected_filename": "信息安全", "keywords": ["90天", "10位"], "should_answer": true}
+{"id": 5, "kb": "general", "question": "离职后保密义务还有效吗？期限多久？", "expected_filename": "信息安全", "keywords": ["2年", "保密"], "should_answer": true}
+{"id": 6, "kb": "general", "question": "正式员工辞职需要提前多少天通知？", "expected_filename": "离职流程", "keywords": ["30日"], "should_answer": true}
+{"id": 7, "kb": "general", "question": "3年劳动合同的试用期最长多久？", "expected_filename": "离职流程", "keywords": ["6个月"], "should_answer": true}
+{"id": 8, "kb": "finance", "question": "去上海出差住宿标准是多少？", "expected_filename": "报销", "keywords": ["500"], "should_answer": true}
+{"id": 9, "kb": "finance", "question": "出差餐补每天多少钱？", "expected_filename": "报销", "keywords": ["100元"], "should_answer": true}
+{"id": 10, "kb": "finance", "question": "报销单要在出差结束后多久提交？", "expected_filename": "报销", "keywords": ["15个工作日"], "should_answer": true}
+{"id": 11, "kb": "general", "question": "公司的股票期权行权规则和授予数量是多少？", "expected_filename": "", "keywords": [], "should_answer": false}
+{"id": 12, "kb": "general", "question": "明年年终奖具体发几个月工资？", "expected_filename": "", "keywords": [], "should_answer": false}

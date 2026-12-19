@@ -1,7 +1,12 @@
 # backend
 agent-backend/.env
 agent-backend/venv/
+agent-backend/.venv/
 agent-backend/__pycache__/
+agent-backend/data/
+agent-backend/logs/
+agent-backend/.pytest_cache/
+*.pyc
 
 # frontend
 chat-front/node_modules/

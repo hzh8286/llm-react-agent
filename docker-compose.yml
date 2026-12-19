@@ -1,0 +1,73 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: rag-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: rag_kb
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot123"]
+      interval: 8s
+      timeout: 5s
+      retries: 12
+
+  redis:
+    image: redis:7-alpine
+    container_name: rag-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 8s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./agent-backend
+    container_name: rag-api
+    env_file:
+      - ./agent-backend/.env
+    environment:
+      DATABASE_URL: mysql+aiomysql://root:root123@mysql:3306/rag_kb
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      TASK_BACKEND: celery
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./agent-backend:/app
+      - app_data:/app/data
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build: ./agent-backend
+    container_name: rag-worker
+    command: celery -A app.jobs.celery_app worker --loglevel=info
+    env_file:
+      - ./agent-backend/.env
+    environment:
+      DATABASE_URL: mysql+aiomysql://root:root123@mysql:3306/rag_kb
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      TASK_BACKEND: celery
+    volumes:
+      - ./agent-backend:/app
+      - app_data:/app/data
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  mysql_data:
+  app_data:

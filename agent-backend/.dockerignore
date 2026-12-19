@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+logs/
+.git/
+.idea/
+.pytest_cache/
+eval/eval_report.json
