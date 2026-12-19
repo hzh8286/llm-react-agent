@@ -36,8 +36,12 @@ llm-react-chat/
 │   │   ├── main.py             # 应用入口、CORS、生命周期
 │   │   ├── config.py           # 全部配置（环境变量）
 │   │   ├── db.py / models.py   # 异步引擎与 ORM 模型
+│   │   ├── schemas.py          # Pydantic 请求/响应模型校验
 │   │   ├── security.py         # JWT、bcrypt、部门权限
+│   │   ├── seed.py             # 首次启动种子账号/知识库/Prompt 模板
 │   │   ├── infra.py            # Redis/内存缓存与限流
+│   │   ├── observability.py     # 结构化日志、traceId 中间件、统一异常响应
+│   │   ├── prompts.py          # Prompt 模板（DB 可版本化覆盖）
 │   │   ├── llm.py              # 对话/Embedding/Rerank 封装与重试
 │   │   ├── docproc.py          # 解析、清洗、分块、中文分词
 │   │   ├── retrieval.py        # Chroma+BM25 混合检索
@@ -45,7 +49,7 @@ llm-react-chat/
 │   │   ├── jobs.py             # 后台任务 / Celery 调度
 │   │   ├── chat_service.py     # 多轮编排、兜底、计费日志
 │   │   ├── eval_runner.py      # 离线评测逻辑
-│   │   └── routers/            # auth/kb/doc/chat/admin/health
+│   │   └── routers/            # auth/kb/chat/admin/health
 │   ├── sample_docs/            # 4 份示例制度
 │   ├── eval/golden.jsonl       # 12 条评测问答
 │   ├── tests/                  # pytest 单元测试
@@ -54,7 +58,7 @@ llm-react-chat/
 │   ├── run_eval.py
 │   ├── legacy/                 # 早期 Demo 旧脚本，已废弃，勿运行
 │   └── requirements.txt
-└── chat-front/                 # React 管理台（登录/问答/文档/知识库）
+└── chat-front/                 # React 管理台（登录 / 智能问答 / 文档管理 / 知识库权限）
 ```
 
 ## 本地快速开始（无需 Docker）
